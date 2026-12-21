@@ -7,8 +7,10 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        sans: ['"Plus Jakarta Sans"', 'Inter', 'Nunito', 'sans-serif'],
+        heading: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
         display: ['"Fredoka One"', 'Nunito', 'sans-serif'],
-        body: ['Nunito', 'Inter', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', 'Inter', 'Nunito', 'sans-serif'],
       },
       colors: {
         wonder: '#c084fc',

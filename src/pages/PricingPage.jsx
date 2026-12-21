@@ -80,35 +80,32 @@ export function PricingPage() {
   const playAlreadyAdded = isInCart(ADDONS.intelliaPlay.id);
 
   return (
-    <div className="relative z-10 mx-auto w-full max-w-7xl flex-1 px-4 pb-16 pt-6 sm:px-6">
+    <div className="mx-auto w-full max-w-7xl flex-1 px-4 pb-16 pt-8 sm:px-6">
       {/* Header */}
       <div className="mb-8 text-center">
-        <span className="inline-block rounded-full border border-emerald-400/40 bg-emerald-950/60 px-4 py-1 text-xs font-black text-emerald-300">
+        <span className="inline-block rounded-full bg-[#DCFCE7] px-4 py-1 text-xs font-bold text-[#16A34A]">
           ✨ 3-Day Free Trial on Auto-Renew Plans · Family Discounts up to 4 Kids
         </span>
-        <h1 className="mt-3 font-display text-3xl font-black text-white sm:text-5xl">
-          Simple, Transparent Family Pricing
+        <h1 className="mt-3 font-heading text-3xl font-extrabold text-[#0F172A] sm:text-5xl">
+          Simple, Transparent <span className="text-[#6366F1]">Family Pricing</span>
         </h1>
-        <p className="mx-auto mt-2 max-w-2xl text-sm font-semibold text-slate-300 sm:text-base">
+        <p className="mx-auto mt-2 max-w-2xl text-sm font-medium text-[#64748B] sm:text-base">
           Choose your country, grade program, billing schedule, and number of children to preview exact localized pricing.
         </p>
       </div>
 
       {/* Interactive Pricing Controls Bar */}
-      <div className="mb-8 grid grid-cols-1 gap-4 rounded-3xl border border-purple-400/35 bg-[#160b38]/95 p-5 shadow-xl lg:grid-cols-4">
+      <div className="i360-card mb-6 grid grid-cols-1 gap-4 rounded-3xl p-5 lg:grid-cols-4">
         {/* Country */}
         <div>
-          <label
-            htmlFor="pricing-country"
-            className="mb-1.5 block text-xs font-black uppercase tracking-wider text-amber-300"
-          >
+          <label htmlFor="pricing-country" className="i360-eyebrow mb-1.5 block">
             Country & Currency
           </label>
           <select
             id="pricing-country"
             value={countryCode}
             onChange={(e) => setCountryCode(e.target.value)}
-            className="min-h-[48px] w-full rounded-2xl border border-white/20 bg-[#0e0626] px-3 text-sm font-extrabold text-white"
+            className="min-h-[48px] w-full rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] px-3 text-sm font-bold text-[#0F172A] shadow-sm outline-none focus:border-[#2563EB]"
           >
             {Object.values(COUNTRIES).map((c) => (
               <option key={c.code} value={c.code}>
@@ -120,17 +117,14 @@ export function PricingPage() {
 
         {/* Grade */}
         <div>
-          <label
-            htmlFor="pricing-grade"
-            className="mb-1.5 block text-xs font-black uppercase tracking-wider text-amber-300"
-          >
+          <label htmlFor="pricing-grade" className="i360-eyebrow mb-1.5 block">
             Grade Program
           </label>
           <select
             id="pricing-grade"
             value={selectedGradeId}
             onChange={(e) => setSelectedGradeId(e.target.value)}
-            className="min-h-[48px] w-full rounded-2xl border border-white/20 bg-[#0e0626] px-3 text-sm font-extrabold text-white"
+            className="min-h-[48px] w-full rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] px-3 text-sm font-bold text-[#0F172A] shadow-sm outline-none focus:border-[#2563EB]"
           >
             {GRADE_COURSES.map((g) => (
               <option key={g.id} value={g.id}>
@@ -142,16 +136,14 @@ export function PricingPage() {
 
         {/* Billing Cycle & Mode */}
         <div>
-          <span className="mb-1.5 block text-xs font-black uppercase tracking-wider text-amber-300">
-            Billing Cycle & Mode
-          </span>
+          <span className="i360-eyebrow mb-1.5 block">Billing Cycle & Mode</span>
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() =>
                 setBillingCycle((c) => (c === 'annual' ? 'monthly' : 'annual'))
               }
-              className="min-h-[48px] rounded-2xl border border-purple-400/40 bg-purple-900/40 px-3 text-xs font-black text-white"
+              className="i360-pill-active min-h-[48px] rounded-full px-3 text-xs font-bold shadow-sm"
             >
               {billingCycle === 'annual' ? 'Annual (-30%)' : 'Monthly'} ⇄
             </button>
@@ -160,10 +152,10 @@ export function PricingPage() {
               onClick={() =>
                 setBillingMode((m) => (m === 'auto_renew' ? 'pay_once' : 'auto_renew'))
               }
-              className={`min-h-[48px] rounded-2xl border px-3 text-xs font-black ${
+              className={`min-h-[48px] rounded-full px-3 text-xs font-bold transition ${
                 billingMode === 'auto_renew'
-                  ? 'border-emerald-400/50 bg-emerald-950/60 text-emerald-200'
-                  : 'border-amber-400/50 bg-amber-950/40 text-amber-200'
+                  ? 'border border-[#BBF7D0] bg-[#DCFCE7] text-[#16A34A]'
+                  : 'bg-[#0F172A] text-white'
               }`}
             >
               {billingMode === 'auto_renew' ? 'Auto-Renew' : 'Pay Once'} ⇄
@@ -173,7 +165,7 @@ export function PricingPage() {
 
         {/* Family Child Seats */}
         <div>
-          <span className="mb-1.5 block text-xs font-black uppercase tracking-wider text-amber-300">
+          <span className="i360-eyebrow mb-1.5 block">
             Children ({childSeats} {childSeats === 1 ? 'Seat' : 'Seats'})
           </span>
           <div className="grid grid-cols-4 gap-1.5">
@@ -182,10 +174,10 @@ export function PricingPage() {
                 key={n}
                 type="button"
                 onClick={() => setChildSeats(n)}
-                className={`min-h-[48px] rounded-2xl font-display text-sm font-black transition ${
+                className={`min-h-[48px] rounded-full font-heading text-sm font-bold transition ${
                   childSeats === n
-                    ? 'bg-amber-400 text-[#12072f]'
-                    : 'border border-white/15 bg-[#0e0626] text-white'
+                    ? 'i360-pill-active shadow-sm'
+                    : 'border border-[#E2E8F0] bg-[#FFFFFF] text-[#334155] hover:bg-[#F8FAFC]'
                 }`}
               >
                 {n}
@@ -196,27 +188,27 @@ export function PricingPage() {
       </div>
 
       {/* Bundle IntelliaPlay Bar */}
-      <div className="mb-6 flex flex-col items-start justify-between gap-3 rounded-2xl border border-emerald-400/35 bg-emerald-950/35 px-5 py-3.5 sm:flex-row sm:items-center">
+      <div className="i360-card mb-8 flex flex-col items-start justify-between gap-3 rounded-2xl border-[#BBF7D0] bg-[#DCFCE7]/35 px-5 py-3.5 sm:flex-row sm:items-center">
         <div>
-          <div className="font-display text-base font-black text-white">
+          <div className="font-heading text-base font-extrabold text-[#0F172A]">
             🎮 Bundle IntelliaPlay Gamified Arena with Plus or Ultra (25% Bundle Discount)
           </div>
-          <p className="text-xs font-bold text-emerald-200/90">
+          <p className="text-xs font-medium text-[#334155]">
             Add quest maps, timed challenges, streaks & leaderboards to your selected plan.
           </p>
         </div>
-        <label className="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-full border border-emerald-300/40 bg-black/30 px-4 text-sm font-black text-white">
+        <label className="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-full border border-[#E2E8F0] bg-[#FFFFFF] px-4 text-sm font-bold text-[#0F172A] shadow-sm">
           <input
             type="checkbox"
             checked={includePlay}
             onChange={(e) => setIncludePlay(e.target.checked)}
-            className="h-5 w-5 accent-emerald-400"
+            className="h-5 w-5 accent-[#2563EB]"
           />
           <span>{includePlay ? 'IntelliaPlay Included' : 'Include IntelliaPlay'}</span>
         </label>
       </div>
 
-      {/* Tier Cards: Plus vs Ultra vs IntelliaPlay Standalone */}
+      {/* Tier Cards */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {[
           { tier: MEMBERSHIP_TIERS.plus, priced: plusPrice, highlight: true },
@@ -224,55 +216,58 @@ export function PricingPage() {
         ].map(({ tier, priced, highlight }) => (
           <div
             key={tier.id}
-            className={`flex flex-col justify-between rounded-3xl border-2 bg-[#160b38]/95 p-6 shadow-2xl ${
-              highlight ? 'border-amber-400' : 'border-purple-400/40'
+            className={`i360-card flex flex-col justify-between rounded-3xl p-6 ${
+              highlight ? 'border-2 border-[#2563EB]' : ''
             }`}
           >
             <div>
               <div className="flex items-center justify-between">
-                <h2 className="font-display text-3xl font-black text-white">{tier.name}</h2>
+                <h2 className="font-heading text-3xl font-extrabold text-[#0F172A]">
+                  {tier.name}
+                </h2>
                 <span
-                  className={`rounded-full px-3 py-1 text-xs font-black ${
+                  className={`rounded-full px-3 py-1 text-xs font-bold ${
                     highlight
-                      ? 'bg-amber-400 text-[#12072f]'
-                      : 'bg-purple-500/30 text-purple-200'
+                      ? 'bg-[#2563EB] text-white'
+                      : 'bg-[#EDE9FE] text-[#6366F1]'
                   }`}
                 >
                   {tier.badge}
                 </span>
               </div>
-              <p className="mt-2 text-sm font-semibold text-slate-300">{tier.tagline}</p>
+              <p className="mt-2 text-sm font-medium text-[#64748B]">{tier.tagline}</p>
 
-              <div className="mt-5 rounded-2xl border border-white/10 bg-black/30 p-4">
+              <div className="mt-5 rounded-2xl border border-[#F1F5F9] bg-[#F8FAFC] p-4">
                 <div className="flex items-baseline gap-2">
-                  <span className="font-display text-4xl font-black text-amber-300">
+                  <span className="font-heading text-4xl font-extrabold text-[#0F172A]">
                     {formatMoney(priced.netBeforePromo, countryCode)}
                   </span>
-                  <span className="text-sm font-bold text-slate-300">
+                  <span className="text-sm font-semibold text-[#64748B]">
                     /{billingCycle === 'annual' ? 'year' : 'month'}
                   </span>
                 </div>
-                <div className="mt-1.5 flex flex-wrap gap-2 text-xs font-extrabold">
-                  <span className="text-purple-200">
-                    For {childSeats} {childSeats === 1 ? 'child' : 'children'} ({selectedCourse.gradeCode})
+                <div className="mt-1.5 flex flex-wrap gap-2 text-xs font-bold">
+                  <span className="text-[#64748B]">
+                    For {childSeats} {childSeats === 1 ? 'child' : 'children'} (
+                    {selectedCourse.gradeCode})
                   </span>
                   {priced.familySavings > 0 && (
-                    <span className="text-emerald-300">
+                    <span className="text-[#16A34A]">
                       · Family saved {formatMoney(priced.familySavings, countryCode)}
                     </span>
                   )}
                 </div>
-                <div className="mt-2 text-xs font-extrabold text-emerald-300">
+                <div className="mt-2 text-xs font-bold text-[#16A34A]">
                   {priced.trialEligible
-                    ? '✓ 3-Day Free Trial (₹0 / $0 today)'
+                    ? `✓ 3-Day Free Trial (${formatMoney(0, countryCode)} today)`
                     : 'Pay Once · Immediate activation'}
                 </div>
               </div>
 
-              <ul className="mt-5 space-y-2.5 text-sm font-bold text-slate-100">
+              <ul className="mt-5 space-y-2.5 text-sm font-semibold text-[#334155]">
                 {tier.features.map((f) => (
                   <li key={f} className="flex items-start gap-2">
-                    <span className="text-emerald-400">✓</span>
+                    <span className="text-[#16A34A]">✓</span>
                     <span>{f}</span>
                   </li>
                 ))}
@@ -285,10 +280,10 @@ export function PricingPage() {
                 onClick={() =>
                   courseAlreadyAdded ? openDrawer() : handleSelectTier(tier.id)
                 }
-                className={`min-h-[50px] w-full rounded-full px-5 font-display text-base font-black transition ${
+                className={`min-h-[50px] w-full rounded-xl px-5 font-heading text-base font-bold transition ${
                   highlight
-                    ? 'bg-amber-400 text-[#12072f] shadow-lg hover:brightness-105'
-                    : 'border-2 border-purple-300/60 bg-purple-700/45 text-white hover:bg-purple-600/65'
+                    ? 'bg-[#2563EB] text-white shadow-sm hover:bg-[#1D4ED8]'
+                    : 'bg-[#0F172A] text-white hover:bg-[#1E293B]'
                 }`}
               >
                 {courseAlreadyAdded
@@ -300,38 +295,38 @@ export function PricingPage() {
         ))}
 
         {/* Standalone IntelliaPlay Add-on */}
-        <div className="flex flex-col justify-between rounded-3xl border-2 border-emerald-400/50 bg-[#0d2229]/95 p-6 shadow-2xl">
+        <div className="i360-card flex flex-col justify-between rounded-3xl p-6">
           <div>
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-3xl font-black text-white">
+              <h2 className="font-heading text-3xl font-extrabold text-[#0F172A]">
                 {ADDONS.intelliaPlay.name}
               </h2>
-              <span className="rounded-full bg-emerald-400/20 px-3 py-1 text-xs font-black text-emerald-300">
+              <span className="rounded-full bg-[#DCFCE7] px-3 py-1 text-xs font-bold text-[#16A34A]">
                 Standalone Add-On
               </span>
             </div>
-            <p className="mt-2 text-sm font-semibold text-slate-200">
+            <p className="mt-2 text-sm font-medium text-[#64748B]">
               {ADDONS.intelliaPlay.tagline}
             </p>
 
-            <div className="mt-5 rounded-2xl border border-white/10 bg-black/30 p-4">
+            <div className="mt-5 rounded-2xl border border-[#F1F5F9] bg-[#F8FAFC] p-4">
               <div className="flex items-baseline gap-2">
-                <span className="font-display text-4xl font-black text-emerald-300">
+                <span className="font-heading text-4xl font-extrabold text-[#16A34A]">
                   {formatMoney(playStandalone.netBeforePromo, countryCode)}
                 </span>
-                <span className="text-sm font-bold text-slate-300">
+                <span className="text-sm font-semibold text-[#64748B]">
                   /{billingCycle === 'annual' ? 'year' : 'month'}
                 </span>
               </div>
-              <div className="mt-1.5 text-xs font-extrabold text-emerald-200">
+              <div className="mt-1.5 text-xs font-bold text-[#64748B]">
                 For {childSeats} {childSeats === 1 ? 'child' : 'children'} · Or bundle above for 25% off
               </div>
             </div>
 
-            <ul className="mt-5 space-y-2.5 text-sm font-bold text-slate-100">
+            <ul className="mt-5 space-y-2.5 text-sm font-semibold text-[#334155]">
               {ADDONS.intelliaPlay.highlights.map((h) => (
                 <li key={h} className="flex items-start gap-2">
-                  <span className="text-emerald-400">🎮</span>
+                  <span>🎮</span>
                   <span>{h}</span>
                 </li>
               ))}
@@ -358,7 +353,7 @@ export function PricingPage() {
                       { openDrawerOnAdd: true }
                     )
               }
-              className="min-h-[50px] w-full rounded-full bg-emerald-400 px-5 font-display text-base font-black text-[#082015] shadow-lg transition hover:brightness-105"
+              className="min-h-[50px] w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-5 font-heading text-base font-bold text-[#0F172A] shadow-sm transition hover:bg-[#F8FAFC]"
             >
               {playAlreadyAdded ? 'IntelliaPlay Added ✓' : 'Add IntelliaPlay Standalone'}
             </button>

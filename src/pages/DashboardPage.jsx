@@ -12,29 +12,29 @@ export function DashboardPage() {
 
   if (!isAuthenticated || !user) {
     return (
-      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-4 py-12">
-        <div className="glass-card border-purple-400/40 p-6 text-center sm:p-8">
-          <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-purple-900/60 text-3xl">
+      <div className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-4 py-12">
+        <div className="i360-card rounded-3xl p-6 text-center sm:p-8">
+          <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-[#EDE9FE] text-3xl">
             🔒
           </div>
-          <h1 className="font-display text-2xl font-black text-white sm:text-3xl">
-            Parent & Student Dashboard
+          <h1 className="font-heading text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
+            Parent & Student <span className="text-[#6366F1]">Dashboard</span>
           </h1>
-          <p className="mt-2 text-sm font-semibold text-slate-300">
+          <p className="mt-2 text-sm font-medium text-[#64748B]">
             Sign in to view your enrolled LKG–Grade 12 courses, manage up to 4 linked child profiles, and inspect active memberships.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button
               type="button"
               onClick={() => navigate('/login?next=/dashboard')}
-              className="min-h-[48px] rounded-full bg-amber-400 px-6 font-display text-sm font-black text-[#12072f]"
+              className="min-h-[48px] rounded-xl bg-[#2563EB] px-6 font-heading text-sm font-bold text-white shadow-sm hover:bg-[#1D4ED8]"
             >
               Sign In to Continue →
             </button>
             <button
               type="button"
               onClick={() => navigate('/lesson')}
-              className="min-h-[48px] rounded-full border border-white/25 bg-white/10 px-6 font-display text-sm font-black text-white"
+              className="min-h-[48px] rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-6 font-heading text-sm font-bold text-[#0F172A] hover:bg-[#F8FAFC]"
             >
               Try Free Grade 6 Lesson
             </button>
@@ -63,30 +63,30 @@ export function DashboardPage() {
   };
 
   return (
-    <div className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-4 pb-16 pt-6 sm:px-6">
-      <div className="mb-6 flex flex-col justify-between gap-4 rounded-3xl border border-purple-400/35 bg-[#160b38]/95 p-6 sm:flex-row sm:items-center">
+    <div className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16 pt-8 sm:px-6">
+      <div className="i360-card mb-6 flex flex-col justify-between gap-4 rounded-3xl p-6 sm:flex-row sm:items-center">
         <div>
-          <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-black text-emerald-300">
+          <span className="rounded-full bg-[#DCFCE7] px-3 py-1 text-xs font-bold text-[#16A34A]">
             {user.role === 'parent' ? 'Parent Hub' : 'Student Hub'}
           </span>
-          <h1 className="mt-2 font-display text-3xl font-black text-white">
-            Welcome back, {user.name}
+          <h1 className="mt-2 font-heading text-3xl font-extrabold text-[#0F172A]">
+            Welcome back, <span className="text-[#6366F1]">{user.name}</span>
           </h1>
-          <p className="text-sm font-bold text-slate-300">{user.email}</p>
+          <p className="text-sm font-medium text-[#64748B]">{user.email}</p>
         </div>
 
         <div className="flex flex-wrap gap-2.5">
           <button
             type="button"
             onClick={() => navigate('/lesson')}
-            className="min-h-[48px] rounded-full bg-amber-400 px-5 font-display text-sm font-black text-[#12072f]"
+            className="min-h-[48px] rounded-xl bg-[#2563EB] px-5 font-heading text-sm font-bold text-white shadow-sm hover:bg-[#1D4ED8]"
           >
             🎡 Launch Circumference Quest
           </button>
           <button
             type="button"
             onClick={() => navigate('/courses')}
-            className="min-h-[48px] rounded-full border border-white/25 bg-white/10 px-5 font-display text-sm font-black text-white"
+            className="min-h-[48px] rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-5 font-heading text-sm font-bold text-[#0F172A] hover:bg-[#F8FAFC]"
           >
             Browse Courses
           </button>
@@ -95,12 +95,12 @@ export function DashboardPage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Linked Child Profiles (up to 4) */}
-        <section className="rounded-3xl border border-purple-400/35 bg-[#160b38]/90 p-5">
+        <section className="i360-card rounded-3xl p-5 sm:p-6">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-display text-xl font-black text-white">
+            <h2 className="font-heading text-xl font-extrabold text-[#0F172A]">
               Linked Child Profiles ({user.children.length}/{MAX_CHILD_SEATS})
             </h2>
-            <span className="text-xs font-extrabold text-purple-200">
+            <span className="rounded-full bg-[#EDE9FE] px-2.5 py-1 text-xs font-bold text-[#6366F1]">
               Family Discount Eligible
             </span>
           </div>
@@ -109,17 +109,17 @@ export function DashboardPage() {
             {user.children.map((child, idx) => (
               <div
                 key={child.id}
-                className="flex items-center justify-between rounded-2xl border border-white/10 bg-black/25 px-4 py-3"
+                className="flex items-center justify-between rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3"
               >
                 <div>
-                  <div className="font-display text-base font-black text-white">
+                  <div className="font-heading text-base font-extrabold text-[#0F172A]">
                     {child.name}{' '}
-                    <span className="ml-1 rounded-full bg-purple-500/30 px-2 py-0.5 text-[11px] text-purple-200">
+                    <span className="ml-1 rounded-full bg-[#E0F2FE] px-2 py-0.5 text-[11px] font-bold text-[#2563EB]">
                       {child.gradeCode}
                     </span>
                   </div>
-                  <div className="text-xs font-bold text-slate-300">
-                    Link Code: <span className="font-mono text-amber-300">{child.linkCode}</span> · Seat #{idx + 1}
+                  <div className="text-xs font-semibold text-[#64748B]">
+                    Link Code: <span className="font-mono text-[#0F172A]">{child.linkCode}</span> · Seat #{idx + 1}
                   </div>
                 </div>
                 {user.children.length > 1 && (
@@ -127,7 +127,7 @@ export function DashboardPage() {
                     type="button"
                     aria-label={`Remove ${child.name}`}
                     onClick={() => handleRemoveChild(child.id)}
-                    className="min-h-[44px] rounded-xl px-3 text-xs font-black text-rose-300 hover:bg-white/10"
+                    className="min-h-[44px] rounded-xl px-3 text-xs font-bold text-[#DC2626] hover:bg-[#FEE2E2]"
                   >
                     Remove
                   </button>
@@ -137,20 +137,20 @@ export function DashboardPage() {
           </div>
 
           {user.children.length < MAX_CHILD_SEATS && (
-            <form onSubmit={handleAddChild} className="mt-4 flex flex-col gap-2 border-t border-white/10 pt-4 sm:flex-row">
+            <form onSubmit={handleAddChild} className="mt-4 flex flex-col gap-2 border-t border-[#F1F5F9] pt-4 sm:flex-row">
               <input
                 type="text"
                 value={newChildName}
                 onChange={(e) => setNewChildName(e.target.value)}
                 placeholder="Child's name"
                 aria-label="Child name"
-                className="min-h-[48px] flex-1 rounded-2xl border border-white/20 bg-[#0d0524] px-3 text-sm font-bold text-white"
+                className="min-h-[48px] flex-1 rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] px-3 text-sm font-semibold text-[#0F172A] shadow-sm outline-none focus:border-[#2563EB]"
               />
               <select
                 value={newChildGrade}
                 onChange={(e) => setNewChildGrade(e.target.value)}
                 aria-label="Child grade"
-                className="min-h-[48px] rounded-2xl border border-white/20 bg-[#0d0524] px-3 text-sm font-bold text-white"
+                className="min-h-[48px] rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] px-3 text-sm font-semibold text-[#0F172A] shadow-sm outline-none focus:border-[#2563EB]"
               >
                 {GRADE_COURSES.map((g) => (
                   <option key={g.id} value={g.gradeCode}>
@@ -160,7 +160,7 @@ export function DashboardPage() {
               </select>
               <button
                 type="submit"
-                className="min-h-[48px] rounded-2xl bg-emerald-400 px-4 font-display text-xs font-black text-[#082015]"
+                className="min-h-[48px] rounded-xl bg-[#0F172A] px-4 font-heading text-xs font-bold text-white hover:bg-[#1E293B]"
               >
                 + Add Child
               </button>
@@ -169,20 +169,20 @@ export function DashboardPage() {
         </section>
 
         {/* Active Memberships & Orders */}
-        <section className="rounded-3xl border border-purple-400/35 bg-[#160b38]/90 p-5">
-          <h2 className="mb-4 font-display text-xl font-black text-white">
+        <section className="i360-card rounded-3xl p-5 sm:p-6">
+          <h2 className="mb-4 font-heading text-xl font-extrabold text-[#0F172A]">
             Active Enrollments & Orders ({orders.length})
           </h2>
 
           {orders.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-white/20 bg-black/20 p-6 text-center">
-              <p className="text-sm font-bold text-slate-300">
+            <div className="rounded-2xl border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-6 text-center">
+              <p className="text-sm font-medium text-[#64748B]">
                 No paid or trial memberships active yet.
               </p>
               <button
                 type="button"
                 onClick={() => navigate('/pricing')}
-                className="mt-3 min-h-[48px] rounded-full bg-amber-400 px-5 font-display text-xs font-black text-[#12072f]"
+                className="mt-3 min-h-[48px] rounded-xl bg-[#2563EB] px-5 font-heading text-xs font-bold text-white hover:bg-[#1D4ED8]"
               >
                 Start 3-Day Free Trial →
               </button>
@@ -192,17 +192,17 @@ export function DashboardPage() {
               {orders.map((ord) => (
                 <div
                   key={ord.orderId}
-                  className="rounded-2xl border border-emerald-400/30 bg-black/25 p-4"
+                  className="rounded-2xl border border-[#BBF7D0] bg-[#DCFCE7]/25 p-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-black text-emerald-300">
+                    <span className="font-mono text-xs font-bold text-[#0F172A]">
                       {ord.orderId}
                     </span>
-                    <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-black text-emerald-200">
+                    <span className="rounded-full bg-[#DCFCE7] px-2.5 py-0.5 text-[11px] font-bold text-[#16A34A]">
                       {ord.isTrial ? '3-Day Trial Active' : 'Active'}
                     </span>
                   </div>
-                  <ul className="mt-2 space-y-1 text-xs font-bold text-slate-100">
+                  <ul className="mt-2 space-y-1 text-xs font-semibold text-[#334155]">
                     {ord.items.map((item) => (
                       <li key={item.catalogId}>
                         • {item.title} ({item.tier?.toUpperCase() || 'ADD-ON'} ·{' '}
@@ -210,7 +210,7 @@ export function DashboardPage() {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-2 flex items-center justify-between border-t border-white/10 pt-2 text-xs font-extrabold text-slate-300">
+                  <div className="mt-2 flex items-center justify-between border-t border-[#E2E8F0] pt-2 text-xs font-bold text-[#64748B]">
                     <span>Paid today: {formatMoney(ord.dueToday, ord.countryCode)}</span>
                     <span>Plan total: {formatMoney(ord.totalAmount, ord.countryCode)}</span>
                   </div>

@@ -10,6 +10,13 @@ import { useRouter } from '../context/RouterContext.jsx';
 import { formatMoney, priceLineItem } from '../utils/pricing.js';
 import { PlanConfiguratorModal } from '../components/PlanConfiguratorModal.jsx';
 
+const COURSE_PASTELS = [
+  'bg-gradient-to-br from-[#E0F2FE] to-[#EDE9FE]',
+  'bg-gradient-to-br from-[#DCFCE7] to-[#E0F2FE]',
+  'bg-gradient-to-br from-[#FCE7F3] to-[#EDE9FE]',
+  'bg-gradient-to-br from-[#EDE9FE] to-[#E0F2FE]',
+];
+
 export function CoursesPage() {
   const { cartState, addItem, isInCart, openDrawer } = useCart();
   const { navigate } = useRouter();
@@ -36,8 +43,7 @@ export function CoursesPage() {
     });
   }, [stageFilter, searchQuery]);
 
-  const showBundles =
-    stageFilter === 'all' || stageFilter === 'bundles';
+  const showBundles = stageFilter === 'all' || stageFilter === 'bundles';
 
   const quickAdd = (entry) => {
     const isAddon = entry.kind === 'addon' || entry.id === 'intellia-play';
@@ -60,33 +66,31 @@ export function CoursesPage() {
   };
 
   return (
-    <div className="relative z-10 mx-auto w-full max-w-7xl flex-1 px-4 pb-16 pt-6 sm:px-6">
+    <div className="mx-auto w-full max-w-7xl flex-1 px-4 pb-16 pt-6 sm:px-6">
       {/* Header Banner */}
-      <div className="mb-6 flex flex-col gap-4 rounded-3xl border border-purple-400/35 bg-[#160b38]/90 p-5 shadow-xl backdrop-blur-md lg:flex-row lg:items-center lg:justify-between">
+      <div className="i360-card mb-6 flex flex-col gap-4 rounded-3xl p-6 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <span className="inline-block rounded-full bg-amber-400/20 px-3 py-1 text-xs font-black text-amber-300">
-            LKG – Grade 12 Curriculum
-          </span>
-          <h1 className="mt-2 font-display text-3xl font-black text-white sm:text-4xl">
-            Courses, Stage Bundles & IntelliaPlay
+          <span className="i360-eyebrow">LKG – Grade 12 Curriculum</span>
+          <h1 className="mt-1 font-heading text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
+            Courses, <span className="text-[#6366F1]">Stage Bundles & IntelliaPlay</span>
           </h1>
-          <p className="mt-1 text-sm font-semibold text-slate-300">
+          <p className="mt-1.5 text-sm font-medium text-[#64748B]">
             Pick any grade program or multi-grade pack. Every Auto-Renew plan starts with a 3-day free trial.
           </p>
         </div>
 
         {/* Tier & Cycle preview controls */}
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex rounded-2xl border border-white/15 bg-black/30 p-1">
+          <div className="flex rounded-full border border-[#E2E8F0] bg-[#F8FAFC] p-1">
             {['plus', 'ultra'].map((t) => (
               <button
                 key={t}
                 type="button"
                 onClick={() => setPreviewTier(t)}
-                className={`min-h-[42px] rounded-xl px-4 text-xs font-black capitalize transition ${
+                className={`min-h-[42px] rounded-full px-4 text-xs font-bold capitalize transition ${
                   previewTier === t
-                    ? 'bg-amber-400 text-[#12072f]'
-                    : 'text-slate-200 hover:text-white'
+                    ? 'i360-pill-active shadow-sm'
+                    : 'text-[#334155] hover:text-[#0F172A]'
                 }`}
               >
                 {t}
@@ -94,16 +98,16 @@ export function CoursesPage() {
             ))}
           </div>
 
-          <div className="flex rounded-2xl border border-white/15 bg-black/30 p-1">
+          <div className="flex rounded-full border border-[#E2E8F0] bg-[#F8FAFC] p-1">
             {['monthly', 'annual'].map((c) => (
               <button
                 key={c}
                 type="button"
                 onClick={() => setPreviewCycle(c)}
-                className={`min-h-[42px] rounded-xl px-4 text-xs font-black capitalize transition ${
+                className={`min-h-[42px] rounded-full px-4 text-xs font-bold capitalize transition ${
                   previewCycle === c
-                    ? 'bg-purple-500 text-white'
-                    : 'text-slate-200 hover:text-white'
+                    ? 'bg-[#0F172A] text-white shadow-sm'
+                    : 'text-[#334155] hover:text-[#0F172A]'
                 }`}
               >
                 {c} {c === 'annual' ? '(-30%)' : ''}
@@ -121,10 +125,10 @@ export function CoursesPage() {
               key={st.id}
               type="button"
               onClick={() => setStageFilter(st.id)}
-              className={`min-h-[44px] rounded-full px-4 text-xs font-black transition ${
+              className={`min-h-[44px] rounded-full px-4 text-xs font-bold transition ${
                 stageFilter === st.id
-                  ? 'bg-amber-400 text-[#12072f] shadow-md'
-                  : 'border border-white/15 bg-[#1a0d3f] text-slate-200 hover:border-purple-300/50'
+                  ? 'i360-pill-active shadow-sm'
+                  : 'border border-[#E2E8F0] bg-[#FFFFFF] text-[#334155] hover:bg-[#F1F5F9]'
               }`}
             >
               {st.label}
@@ -138,15 +142,15 @@ export function CoursesPage() {
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search grade or topic (e.g. Grade 6, Pi, Calculus)..."
           aria-label="Search courses by grade or topic"
-          className="min-h-[48px] w-full rounded-2xl border border-white/20 bg-[#14082c] px-4 text-sm font-bold text-white placeholder-slate-400 outline-none focus:border-amber-400 md:w-80"
+          className="min-h-[48px] w-full rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#0F172A] placeholder-[#94A3B8] shadow-sm outline-none focus:border-[#2563EB] md:w-80"
         />
       </div>
 
       {/* Grade Courses Grid */}
       {stageFilter !== 'bundles' && (
         <section aria-label="Grade Programs">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredCourses.map((course) => {
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredCourses.map((course, idx) => {
               const priced = priceLineItem(
                 {
                   catalogId: course.id,
@@ -163,33 +167,35 @@ export function CoursesPage() {
               return (
                 <article
                   key={course.id}
-                  className={`flex flex-col justify-between rounded-3xl border-2 bg-gradient-to-br ${course.accent} bg-[#160b38]/95 p-5 shadow-xl transition hover:border-purple-300/60 ${
-                    course.hasPlayableDemo ? 'border-amber-400/60' : 'border-purple-400/30'
+                  className={`i360-card flex flex-col justify-between rounded-3xl p-5 transition hover:-translate-y-0.5 ${
+                    course.hasPlayableDemo ? 'ring-2 ring-[#2563EB]/30' : ''
                   }`}
                 >
                   <div>
-                    <div className="mb-3 flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-2.5">
-                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#100626] text-2xl shadow-inner">
-                          {course.icon}
-                        </span>
-                        <div>
-                          <span className="text-xs font-black uppercase tracking-wider text-amber-300">
-                            {course.gradeCode} · {course.ageRange}
-                          </span>
-                          <h2 className="font-display text-lg font-black text-white leading-snug">
-                            {course.title}
-                          </h2>
-                        </div>
-                      </div>
+                    {/* Pastel Header Tile */}
+                    <div
+                      className={`relative mb-4 flex h-32 items-center justify-center rounded-2xl ${
+                        COURSE_PASTELS[idx % COURSE_PASTELS.length]
+                      }`}
+                    >
+                      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-3xl shadow-sm">
+                        {course.icon}
+                      </span>
+                      <span className="absolute bottom-2.5 left-2.5 rounded-full bg-white px-3 py-1 text-[11px] font-bold text-[#0F172A] shadow-sm">
+                        {course.gradeCode} · {course.ageRange}
+                      </span>
                       {course.featuredTag && (
-                        <span className="shrink-0 rounded-full bg-amber-400 px-2.5 py-1 text-[10px] font-black text-[#12072f]">
+                        <span className="absolute top-2.5 right-2.5 rounded-full bg-[#2563EB] px-2.5 py-1 text-[10px] font-bold text-white shadow-sm">
                           {course.featuredTag}
                         </span>
                       )}
                     </div>
 
-                    <p className="text-xs font-bold leading-relaxed text-slate-200 sm:text-sm">
+                    <h2 className="font-heading text-lg font-extrabold text-[#0F172A] leading-snug">
+                      {course.title}
+                    </h2>
+
+                    <p className="mt-1.5 text-xs font-medium leading-relaxed text-[#64748B] sm:text-sm">
                       {course.summary}
                     </p>
 
@@ -197,7 +203,7 @@ export function CoursesPage() {
                       {course.topics.map((topic) => (
                         <span
                           key={topic}
-                          className="rounded-lg border border-white/10 bg-black/25 px-2.5 py-1 text-[11px] font-extrabold text-purple-100"
+                          className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-semibold text-[#334155]"
                         >
                           {topic}
                         </span>
@@ -205,19 +211,19 @@ export function CoursesPage() {
                     </div>
                   </div>
 
-                  <div className="mt-4 border-t border-white/15 pt-4">
+                  <div className="mt-4 border-t border-[#F1F5F9] pt-4">
                     <div className="mb-3 flex items-baseline justify-between">
                       <div>
-                        <span className="text-xs font-bold text-slate-300">
-                          {previewTier.toUpperCase()} · {previewCycle}
+                        <span className="text-xs font-bold uppercase text-[#64748B]">
+                          {previewTier} · {previewCycle}
                         </span>
-                        <div className="text-[11px] font-extrabold text-emerald-300">
+                        <div className="text-[11px] font-bold text-[#16A34A]">
                           3-Day Free Trial · {course.modulesCount} modules
                         </div>
                       </div>
-                      <div className="font-display text-xl font-black text-amber-300">
+                      <div className="font-heading text-xl font-extrabold text-[#0F172A]">
                         {formatMoney(priced.netBeforePromo, countryCode)}
-                        <span className="text-xs font-bold text-slate-300">
+                        <span className="text-xs font-semibold text-[#64748B]">
                           /{previewCycle === 'annual' ? 'yr' : 'mo'}
                         </span>
                       </div>
@@ -227,10 +233,10 @@ export function CoursesPage() {
                       <button
                         type="button"
                         onClick={() => (added ? openDrawer() : quickAdd(course))}
-                        className={`min-h-[48px] rounded-full px-3 font-display text-xs font-black transition sm:text-sm ${
+                        className={`min-h-[48px] rounded-xl px-3 font-heading text-xs font-bold transition sm:text-sm ${
                           added
-                            ? 'border-2 border-emerald-400 bg-emerald-500/20 text-emerald-200'
-                            : 'bg-amber-400 text-[#12072f] hover:brightness-105'
+                            ? 'border border-[#BBF7D0] bg-[#DCFCE7] text-[#16A34A]'
+                            : 'bg-[#2563EB] text-white shadow-sm hover:bg-[#1D4ED8]'
                         }`}
                       >
                         {added ? 'Added ✓' : 'Add to Cart'}
@@ -238,7 +244,7 @@ export function CoursesPage() {
                       <button
                         type="button"
                         onClick={() => setConfigTarget(course)}
-                        className="min-h-[48px] rounded-full border border-white/25 bg-white/10 px-3 font-display text-xs font-black text-white hover:bg-white/20 sm:text-sm"
+                        className="min-h-[48px] rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3 font-heading text-xs font-bold text-[#0F172A] transition hover:bg-[#F8FAFC] sm:text-sm"
                       >
                         Configure Plan
                       </button>
@@ -249,7 +255,7 @@ export function CoursesPage() {
                       onClick={() =>
                         course.hasPlayableDemo ? navigate('/lesson') : setExploreCourse(course)
                       }
-                      className="mt-2 min-h-[44px] w-full rounded-full border border-purple-300/30 bg-purple-950/50 px-3 text-xs font-extrabold text-purple-200 transition hover:bg-purple-900/60"
+                      className="mt-2 min-h-[44px] w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-xs font-bold text-[#2563EB] transition hover:bg-[#EFF6FF]"
                     >
                       {course.hasPlayableDemo
                         ? '🎡 Start Learning: Circumference Quest →'
@@ -262,9 +268,9 @@ export function CoursesPage() {
           </div>
 
           {filteredCourses.length === 0 && (
-            <div className="rounded-3xl border border-white/15 bg-[#160b38]/80 p-8 text-center">
-              <p className="font-display text-xl font-black text-white">
-                No grades matched "{searchQuery}"
+            <div className="i360-card rounded-3xl p-8 text-center">
+              <p className="font-heading text-xl font-extrabold text-[#0F172A]">
+                No grades matched &ldquo;{searchQuery}&rdquo;
               </p>
               <button
                 type="button"
@@ -272,7 +278,7 @@ export function CoursesPage() {
                   setSearchQuery('');
                   setStageFilter('all');
                 }}
-                className="mt-3 min-h-[48px] rounded-full bg-amber-400 px-6 font-display text-sm font-black text-[#12072f]"
+                className="mt-3 min-h-[48px] rounded-xl bg-[#2563EB] px-6 font-heading text-sm font-bold text-white"
               >
                 Reset Filters
               </button>
@@ -283,12 +289,16 @@ export function CoursesPage() {
 
       {/* Bundles & IntelliaPlay Section */}
       {showBundles && (
-        <section aria-label="Bundles and Add-Ons" className="mt-10">
-          <h2 className="mb-4 font-display text-2xl font-black text-white">
-            Multi-Grade Bundles & IntelliaPlay Add-On
-          </h2>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {COURSE_BUNDLES.map((bundle) => {
+        <section aria-label="Bundles and Add-Ons" className="mt-12">
+          <div className="mb-5">
+            <p className="i360-eyebrow">Save More Together</p>
+            <h2 className="mt-1 font-heading text-2xl font-extrabold text-[#0F172A]">
+              Multi-Grade Bundles & <span className="text-[#7C3AED]">IntelliaPlay Add-On</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {COURSE_BUNDLES.map((bundle, idx) => {
               const priced = priceLineItem(
                 {
                   catalogId: bundle.id,
@@ -305,26 +315,34 @@ export function CoursesPage() {
               return (
                 <article
                   key={bundle.id}
-                  className="flex flex-col justify-between rounded-3xl border-2 border-purple-400/35 bg-[#180c3d]/95 p-5 shadow-xl"
+                  className="i360-card flex flex-col justify-between rounded-3xl p-5"
                 >
                   <div>
-                    <div className="mb-2 flex items-center justify-between">
-                      <span className="rounded-full bg-purple-500/25 px-2.5 py-1 text-[11px] font-black text-purple-200">
+                    <div
+                      className={`relative mb-3 flex h-28 items-center justify-center rounded-2xl ${
+                        COURSE_PASTELS[(idx + 1) % COURSE_PASTELS.length]
+                      }`}
+                    >
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-2xl shadow-sm">
+                        {bundle.icon}
+                      </span>
+                      <span className="absolute bottom-2 left-2 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#6366F1] shadow-sm">
                         Stage Pack
                       </span>
-                      <span className="text-2xl">{bundle.icon}</span>
                     </div>
-                    <h3 className="font-display text-lg font-black text-white">{bundle.title}</h3>
-                    <p className="mt-1 text-xs font-extrabold text-amber-300">{bundle.gradeLabel}</p>
-                    <p className="mt-2 text-xs font-semibold text-slate-300">{bundle.summary}</p>
+                    <h3 className="font-heading text-lg font-extrabold text-[#0F172A]">
+                      {bundle.title}
+                    </h3>
+                    <p className="mt-1 text-xs font-bold text-[#2563EB]">{bundle.gradeLabel}</p>
+                    <p className="mt-1.5 text-xs font-medium text-[#64748B]">{bundle.summary}</p>
                   </div>
 
-                  <div className="mt-4 border-t border-white/10 pt-3">
+                  <div className="mt-4 border-t border-[#F1F5F9] pt-3">
                     <div className="mb-2.5 flex items-baseline justify-between">
-                      <span className="text-xs font-bold text-slate-300">
-                        {previewTier.toUpperCase()}
+                      <span className="text-xs font-bold uppercase text-[#64748B]">
+                        {previewTier}
                       </span>
-                      <span className="font-display text-lg font-black text-amber-300">
+                      <span className="font-heading text-lg font-extrabold text-[#0F172A]">
                         {formatMoney(priced.netBeforePromo, countryCode)}/
                         {previewCycle === 'annual' ? 'yr' : 'mo'}
                       </span>
@@ -333,10 +351,10 @@ export function CoursesPage() {
                       <button
                         type="button"
                         onClick={() => (added ? openDrawer() : quickAdd(bundle))}
-                        className={`min-h-[48px] rounded-full px-3 font-display text-xs font-black ${
+                        className={`min-h-[48px] rounded-xl px-3 font-heading text-xs font-bold ${
                           added
-                            ? 'border border-emerald-400 bg-emerald-500/20 text-emerald-200'
-                            : 'bg-amber-400 text-[#12072f]'
+                            ? 'border border-[#BBF7D0] bg-[#DCFCE7] text-[#16A34A]'
+                            : 'bg-[#2563EB] text-white hover:bg-[#1D4ED8]'
                         }`}
                       >
                         {added ? 'Added ✓' : 'Add to Cart'}
@@ -344,7 +362,7 @@ export function CoursesPage() {
                       <button
                         type="button"
                         onClick={() => setConfigTarget(bundle)}
-                        className="min-h-[48px] rounded-full border border-white/25 bg-white/10 px-3 font-display text-xs font-black text-white"
+                        className="min-h-[48px] rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3 font-heading text-xs font-bold text-[#0F172A] hover:bg-[#F8FAFC]"
                       >
                         Configure
                       </button>
@@ -370,22 +388,26 @@ export function CoursesPage() {
               const added = isInCart(addon.id);
 
               return (
-                <article className="flex flex-col justify-between rounded-3xl border-2 border-emerald-400/50 bg-[#0d2229]/95 p-5 shadow-xl">
+                <article className="i360-card flex flex-col justify-between rounded-3xl border-[#BBF7D0] p-5">
                   <div>
-                    <div className="mb-2 flex items-center justify-between">
-                      <span className="rounded-full bg-emerald-400/20 px-2.5 py-1 text-[11px] font-black text-emerald-300">
+                    <div className="relative mb-3 flex h-28 items-center justify-center rounded-2xl bg-gradient-to-br from-[#DCFCE7] to-[#E0F2FE]">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-2xl shadow-sm">
+                        {addon.icon}
+                      </span>
+                      <span className="absolute bottom-2 left-2 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#16A34A] shadow-sm">
                         {addon.badge}
                       </span>
-                      <span className="text-2xl">{addon.icon}</span>
                     </div>
-                    <h3 className="font-display text-lg font-black text-white">{addon.name}</h3>
-                    <p className="mt-2 text-xs font-semibold text-slate-200">{addon.tagline}</p>
+                    <h3 className="font-heading text-lg font-extrabold text-[#0F172A]">
+                      {addon.name}
+                    </h3>
+                    <p className="mt-1.5 text-xs font-medium text-[#64748B]">{addon.tagline}</p>
                   </div>
 
-                  <div className="mt-4 border-t border-white/10 pt-3">
+                  <div className="mt-4 border-t border-[#F1F5F9] pt-3">
                     <div className="mb-2.5 flex items-baseline justify-between">
-                      <span className="text-xs font-bold text-slate-300">Standalone</span>
-                      <span className="font-display text-lg font-black text-emerald-300">
+                      <span className="text-xs font-bold text-[#64748B]">Standalone</span>
+                      <span className="font-heading text-lg font-extrabold text-[#16A34A]">
                         {formatMoney(priced.netBeforePromo, countryCode)}/
                         {previewCycle === 'annual' ? 'yr' : 'mo'}
                       </span>
@@ -394,10 +416,10 @@ export function CoursesPage() {
                       <button
                         type="button"
                         onClick={() => (added ? openDrawer() : quickAdd(addon))}
-                        className={`min-h-[48px] rounded-full px-3 font-display text-xs font-black ${
+                        className={`min-h-[48px] rounded-xl px-3 font-heading text-xs font-bold ${
                           added
-                            ? 'border border-emerald-400 bg-emerald-500/20 text-emerald-200'
-                            : 'bg-emerald-400 text-[#082015]'
+                            ? 'border border-[#BBF7D0] bg-[#DCFCE7] text-[#16A34A]'
+                            : 'bg-[#0F172A] text-white hover:bg-[#1E293B]'
                         }`}
                       >
                         {added ? 'Added ✓' : 'Add to Cart'}
@@ -405,7 +427,7 @@ export function CoursesPage() {
                       <button
                         type="button"
                         onClick={() => setConfigTarget(addon)}
-                        className="min-h-[48px] rounded-full border border-white/25 bg-white/10 px-3 font-display text-xs font-black text-white"
+                        className="min-h-[48px] rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3 font-heading text-xs font-bold text-[#0F172A] hover:bg-[#F8FAFC]"
                       >
                         Configure
                       </button>
@@ -424,41 +446,45 @@ export function CoursesPage() {
       {/* Explore Syllabus Modal */}
       {exploreCourse && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           onClick={(e) => {
             if (e.target === e.currentTarget) setExploreCourse(null);
           }}
         >
-          <div className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-3xl border-2 border-purple-400/40 bg-[#150936] p-6 text-white shadow-2xl">
+          <div className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-3xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 text-[#0F172A] shadow-2xl">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className="text-3xl">{exploreCourse.icon}</span>
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E0F2FE] text-2xl">
+                  {exploreCourse.icon}
+                </span>
                 <div>
-                  <div className="text-xs font-black uppercase text-amber-300">
+                  <div className="i360-eyebrow">
                     {exploreCourse.gradeCode} · {exploreCourse.ageRange}
                   </div>
-                  <h3 className="font-display text-2xl font-black">{exploreCourse.title}</h3>
+                  <h3 className="font-heading text-2xl font-extrabold text-[#0F172A]">
+                    {exploreCourse.title}
+                  </h3>
                 </div>
               </div>
               <button
                 type="button"
                 aria-label="Close syllabus modal"
                 onClick={() => setExploreCourse(null)}
-                className="tap-target rounded-2xl border border-white/20 bg-white/10 font-black"
+                className="tap-target rounded-full border border-[#E2E8F0] bg-[#F8FAFC] font-bold text-[#0F172A]"
               >
                 ✕
               </button>
             </div>
 
-            <p className="mt-3 text-sm font-semibold text-slate-200">{exploreCourse.summary}</p>
+            <p className="mt-3 text-sm font-medium text-[#64748B]">{exploreCourse.summary}</p>
 
-            <div className="mt-4 rounded-2xl border border-white/15 bg-black/25 p-4">
-              <div className="mb-2 text-xs font-black uppercase text-purple-200">
+            <div className="mt-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+              <div className="mb-2 text-xs font-bold uppercase tracking-wider text-[#2563EB]">
                 Included Core Units ({exploreCourse.modulesCount} Modules)
               </div>
-              <ul className="space-y-1.5 text-sm font-bold text-slate-100">
+              <ul className="space-y-1.5 text-sm font-semibold text-[#0F172A]">
                 {exploreCourse.topics.map((t) => (
                   <li key={t}>✓ {t}</li>
                 ))}
@@ -473,7 +499,7 @@ export function CoursesPage() {
                   setExploreCourse(null);
                   quickAdd(target);
                 }}
-                className="min-h-[48px] flex-1 rounded-full bg-amber-400 px-5 font-display text-sm font-black text-[#12072f]"
+                className="min-h-[48px] flex-1 rounded-xl bg-[#2563EB] px-5 font-heading text-sm font-bold text-white hover:bg-[#1D4ED8]"
               >
                 Add {exploreCourse.gradeCode} to Cart
               </button>
@@ -483,7 +509,7 @@ export function CoursesPage() {
                   setExploreCourse(null);
                   navigate('/lesson');
                 }}
-                className="min-h-[48px] rounded-full border border-white/25 bg-white/10 px-4 font-display text-xs font-black text-white"
+                className="min-h-[48px] rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-4 font-heading text-xs font-bold text-[#0F172A] hover:bg-[#F8FAFC]"
               >
                 Try Live Grade 6 Lab 🎡
               </button>

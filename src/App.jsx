@@ -39,7 +39,7 @@ function AppShell() {
     <div className="app-container">
       <SiteHeader />
       <main className="flex flex-1 flex-col">{page}</main>
-      <footer className="relative z-10 border-t border-white/10 bg-[#0b0420]/80 px-4 py-6 text-center text-xs font-bold text-slate-400">
+      <footer className="relative z-10 border-t border-[#E2E8F0] bg-[#FFFFFF] px-4 py-6 text-center text-xs font-semibold text-[#64748B]">
         Intellia360 · LKG–Grade 12 AI Math Learning, Plus & Ultra Memberships & IntelliaPlay Arena
       </footer>
       <CartDrawer />

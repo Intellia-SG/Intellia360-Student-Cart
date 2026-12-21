@@ -83,7 +83,7 @@ export function PlanConfiguratorModal({ target, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-3 backdrop-blur-sm sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="config-modal-title"
@@ -93,20 +93,20 @@ export function PlanConfiguratorModal({ target, onClose }) {
     >
       <div
         ref={modalRef}
-        className="flex max-h-[94dvh] w-full max-w-xl flex-col overflow-hidden rounded-3xl border-2 border-purple-400/40 bg-[#150936] text-white shadow-2xl fade-in-up"
+        className="flex max-h-[94dvh] w-full max-w-xl flex-col overflow-hidden rounded-3xl border border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A] shadow-2xl fade-in-up"
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-white/15 px-5 py-4">
+        <div className="flex items-center justify-between border-b border-[#F1F5F9] px-5 py-4">
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-purple-900/70 text-2xl">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E0F2FE] text-2xl">
               {target.icon || '📘'}
             </span>
             <div>
-              <h2 id="config-modal-title" className="font-display text-lg font-black sm:text-xl">
-                Configure {target.title || target.name}
+              <h2 id="config-modal-title" className="font-heading text-lg font-extrabold text-[#0F172A] sm:text-xl">
+                Configure <span className="text-[#6366F1]">{target.title || target.name}</span>
               </h2>
-              <p className="text-xs font-bold text-purple-200/80">
-                Customize tier, billing & family seats
+              <p className="text-xs font-semibold text-[#64748B]">
+                Customize tier, billing schedule & family seats
               </p>
             </div>
           </div>
@@ -114,20 +114,18 @@ export function PlanConfiguratorModal({ target, onClose }) {
             type="button"
             aria-label="Close plan configurator"
             onClick={onClose}
-            className="tap-target flex items-center justify-center rounded-2xl border border-white/20 bg-white/10 font-black hover:bg-white/20"
+            className="tap-target flex items-center justify-center rounded-full border border-[#E2E8F0] bg-[#F8FAFC] font-bold text-[#0F172A] hover:bg-[#E2E8F0]/60"
           >
             ✕
           </button>
         </div>
 
         {/* Body */}
-        <div className="flex-1 space-y-4 overflow-y-auto p-5">
+        <div className="flex-1 space-y-5 overflow-y-auto bg-[#F8FAFC] p-5">
           {/* Tier selection */}
           {!isAddon && (
             <div>
-              <p className="mb-2 text-xs font-black uppercase tracking-wider text-amber-300">
-                1. Membership Tier
-              </p>
+              <p className="i360-eyebrow mb-2">1. Membership Tier</p>
               <div className="grid grid-cols-2 gap-2.5">
                 {[
                   { id: 'plus', name: 'Plus', desc: '75 AI Tutor Q/day · 3x Gems' },
@@ -137,14 +135,14 @@ export function PlanConfiguratorModal({ target, onClose }) {
                     key={opt.id}
                     type="button"
                     onClick={() => setTier(opt.id)}
-                    className={`min-h-[56px] rounded-2xl border-2 p-3 text-left transition ${
+                    className={`min-h-[58px] rounded-2xl border p-3.5 text-left transition ${
                       tier === opt.id
-                        ? 'border-amber-400 bg-amber-400/15'
-                        : 'border-white/15 bg-white/5 hover:border-white/30'
+                        ? 'border-[#2563EB] bg-[#EFF6FF] shadow-sm'
+                        : 'border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#CBD5E1]'
                     }`}
                   >
-                    <div className="font-display text-base font-black text-white">{opt.name}</div>
-                    <div className="text-xs font-bold text-slate-300">{opt.desc}</div>
+                    <div className="font-heading text-base font-extrabold text-[#0F172A]">{opt.name}</div>
+                    <div className="text-xs font-semibold text-[#64748B]">{opt.desc}</div>
                   </button>
                 ))}
               </div>
@@ -153,75 +151,77 @@ export function PlanConfiguratorModal({ target, onClose }) {
 
           {/* Billing Cycle */}
           <div>
-            <p className="mb-2 text-xs font-black uppercase tracking-wider text-amber-300">
-              {isAddon ? '1.' : '2.'} Billing Cycle
-            </p>
+            <p className="i360-eyebrow mb-2">{isAddon ? '1.' : '2.'} Billing Cycle</p>
             <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
                 onClick={() => setBillingCycle('monthly')}
-                className={`min-h-[52px] rounded-2xl border-2 px-4 py-2.5 text-left transition ${
+                className={`min-h-[54px] rounded-2xl border px-4 py-2.5 text-left transition ${
                   billingCycle === 'monthly'
-                    ? 'border-purple-400 bg-purple-600/30'
-                    : 'border-white/15 bg-white/5 hover:border-white/30'
+                    ? 'border-[#2563EB] bg-[#EFF6FF]'
+                    : 'border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#CBD5E1]'
                 }`}
               >
-                <div className="font-display text-sm font-black">Monthly</div>
-                <div className="text-xs font-bold text-slate-300">Flexible month-to-month</div>
+                <div className="font-heading text-sm font-extrabold text-[#0F172A]">Monthly</div>
+                <div className="text-xs font-semibold text-[#64748B]">Flexible month-to-month</div>
               </button>
               <button
                 type="button"
                 onClick={() => setBillingCycle('annual')}
-                className={`min-h-[52px] rounded-2xl border-2 px-4 py-2.5 text-left transition ${
+                className={`min-h-[54px] rounded-2xl border px-4 py-2.5 text-left transition ${
                   billingCycle === 'annual'
-                    ? 'border-purple-400 bg-purple-600/30'
-                    : 'border-white/15 bg-white/5 hover:border-white/30'
+                    ? 'border-[#2563EB] bg-[#EFF6FF]'
+                    : 'border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#CBD5E1]'
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-display text-sm font-black">Annual</span>
-                  <span className="rounded-full bg-emerald-400/20 px-2 py-0.5 text-[10px] font-black text-emerald-300">
+                  <span className="font-heading text-sm font-extrabold text-[#0F172A]">Annual</span>
+                  <span className="rounded-full bg-[#DCFCE7] px-2 py-0.5 text-[10px] font-bold text-[#16A34A]">
                     Save ~30%
                   </span>
                 </div>
-                <div className="text-xs font-bold text-slate-300">Best yearly value</div>
+                <div className="text-xs font-semibold text-[#64748B]">Best yearly value</div>
               </button>
             </div>
           </div>
 
-          {/* Billing Mode (Auto-Renew vs Pay Once) */}
+          {/* Billing Mode */}
           <div>
-            <p className="mb-2 text-xs font-black uppercase tracking-wider text-amber-300">
+            <p className="i360-eyebrow mb-2">
               {isAddon ? '2.' : '3.'} Payment Mode & 3-Day Free Trial
             </p>
             <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
                 onClick={() => setBillingMode('auto_renew')}
-                className={`min-h-[52px] rounded-2xl border-2 px-4 py-2.5 text-left transition ${
+                className={`min-h-[54px] rounded-2xl border px-4 py-2.5 text-left transition ${
                   billingMode === 'auto_renew'
-                    ? 'border-emerald-400 bg-emerald-500/15'
-                    : 'border-white/15 bg-white/5 hover:border-white/30'
+                    ? 'border-[#16A34A] bg-[#DCFCE7]/50'
+                    : 'border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#CBD5E1]'
                 }`}
               >
-                <div className="font-display text-sm font-black text-emerald-200">
+                <div className="font-heading text-sm font-extrabold text-[#0F172A]">
                   Auto-Renew
                 </div>
-                <div className="text-xs font-bold text-emerald-300/90">
+                <div className="text-xs font-bold text-[#16A34A]">
                   Includes 3-Day Free Trial ✨
                 </div>
               </button>
               <button
                 type="button"
                 onClick={() => setBillingMode('pay_once')}
-                className={`min-h-[52px] rounded-2xl border-2 px-4 py-2.5 text-left transition ${
+                className={`min-h-[54px] rounded-2xl border px-4 py-2.5 text-left transition ${
                   billingMode === 'pay_once'
-                    ? 'border-amber-400 bg-amber-400/15'
-                    : 'border-white/15 bg-white/5 hover:border-white/30'
+                    ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                    : 'border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A] hover:border-[#CBD5E1]'
                 }`}
               >
-                <div className="font-display text-sm font-black text-white">Pay Once</div>
-                <div className="text-xs font-bold text-slate-300">
+                <div className="font-heading text-sm font-extrabold">Pay Once</div>
+                <div
+                  className={`text-xs font-semibold ${
+                    billingMode === 'pay_once' ? 'text-slate-300' : 'text-[#64748B]'
+                  }`}
+                >
                   No recurring mandate · Starts now
                 </div>
               </button>
@@ -231,11 +231,11 @@ export function PlanConfiguratorModal({ target, onClose }) {
           {/* Child Seats (1-4) */}
           <div>
             <div className="mb-2 flex items-center justify-between">
-              <p className="text-xs font-black uppercase tracking-wider text-amber-300">
-                {isAddon ? '3.' : '4.'} Family Child Seats (Up to 4)
+              <p className="i360-eyebrow">
+                {isAddon ? '3.' : '4.'} Family Child Seats (Up to {MAX_CHILD_SEATS})
               </p>
               {preview.familySavings > 0 && (
-                <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-xs font-extrabold text-emerald-300">
+                <span className="rounded-full bg-[#DCFCE7] px-2.5 py-0.5 text-xs font-bold text-[#16A34A]">
                   Saving {formatMoney(preview.familySavings, cartState.countryCode)}
                 </span>
               )}
@@ -246,29 +246,29 @@ export function PlanConfiguratorModal({ target, onClose }) {
                   key={n}
                   type="button"
                   onClick={() => setChildSeats(n)}
-                  className={`min-h-[48px] rounded-2xl border-2 font-display text-sm font-black transition ${
+                  className={`min-h-[48px] rounded-full border font-heading text-sm font-bold transition ${
                     childSeats === n
-                      ? 'border-amber-400 bg-amber-400 text-[#12072f]'
-                      : 'border-white/15 bg-white/5 text-white hover:border-white/30'
+                      ? 'i360-pill-active border-transparent shadow-sm'
+                      : 'border-[#E2E8F0] bg-[#FFFFFF] text-[#334155] hover:bg-[#F1F5F9]'
                   }`}
                 >
                   {n} {n === 1 ? 'Child' : 'Kids'}
                 </button>
               ))}
             </div>
-            <p className="mt-1.5 text-xs font-bold text-slate-300">
+            <p className="mt-1.5 text-xs font-semibold text-[#64748B]">
               Family Discount: 20% off Child 2 · 30% off Child 3 · 40% off Child 4
             </p>
           </div>
 
           {/* IntelliaPlay Add-on Bundle */}
           {!isAddon && (
-            <label className="flex min-h-[56px] cursor-pointer items-center justify-between gap-3 rounded-2xl border-2 border-purple-400/30 bg-[#1e0f48] px-4 py-3">
+            <label className="flex min-h-[56px] cursor-pointer items-center justify-between gap-3 rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] px-4 py-3 shadow-sm">
               <div>
-                <div className="font-display text-sm font-black text-white">
+                <div className="font-heading text-sm font-extrabold text-[#0F172A]">
                   🎮 Bundle IntelliaPlay Arena (25% Off Add-On)
                 </div>
-                <div className="text-xs font-bold text-slate-300">
+                <div className="text-xs font-semibold text-[#64748B]">
                   Quest maps, timed challenges, streaks & leaderboards for {childSeats} seat
                   {childSeats > 1 ? 's' : ''}
                 </div>
@@ -277,21 +277,21 @@ export function PlanConfiguratorModal({ target, onClose }) {
                 type="checkbox"
                 checked={includeIntelliaPlay}
                 onChange={(e) => setIncludeIntelliaPlay(e.target.checked)}
-                className="h-5 w-5 accent-amber-400"
+                className="h-5 w-5 accent-[#2563EB]"
               />
             </label>
           )}
         </div>
 
         {/* Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 bg-[#0e0526] px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] bg-[#FFFFFF] px-5 py-4">
           <div>
-            <div className="text-xs font-bold text-slate-300">
+            <div className="text-xs font-semibold text-[#64748B]">
               {preview.trialEligible ? '3-Day Free Trial, then' : 'Pay Once Total'}
             </div>
-            <div className="font-display text-2xl font-black text-amber-300">
+            <div className="font-heading text-2xl font-extrabold text-[#0F172A]">
               {formatMoney(preview.netBeforePromo, cartState.countryCode)}
-              <span className="ml-1 text-xs font-bold text-slate-300">
+              <span className="ml-1 text-xs font-semibold text-[#64748B]">
                 /{billingCycle === 'annual' ? 'yr' : 'mo'}
               </span>
             </div>
@@ -300,7 +300,7 @@ export function PlanConfiguratorModal({ target, onClose }) {
           <button
             type="button"
             onClick={handleConfirm}
-            className="min-h-[48px] rounded-full bg-amber-400 px-6 font-display text-sm font-black text-[#12072f] shadow-lg transition hover:brightness-105"
+            className="min-h-[48px] rounded-xl bg-[#2563EB] px-6 font-heading text-sm font-bold text-white shadow-sm transition hover:bg-[#1D4ED8]"
           >
             {alreadyInCart ? 'Update Cart ✓' : 'Add to Cart →'}
           </button>

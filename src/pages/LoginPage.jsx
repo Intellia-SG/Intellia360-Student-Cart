@@ -29,15 +29,15 @@ export function LoginPage() {
 
   if (isAuthenticated && user) {
     return (
-      <div className="relative z-10 mx-auto flex w-full max-w-lg flex-1 flex-col justify-center px-4 py-10">
-        <div className="glass-card border-purple-400/40 p-6 text-center sm:p-8">
-          <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/20 text-3xl">
+      <div className="mx-auto flex w-full max-w-lg flex-1 flex-col justify-center px-4 py-10">
+        <div className="i360-card rounded-3xl p-6 text-center sm:p-8">
+          <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-[#DCFCE7] text-3xl text-[#16A34A]">
             ✓
           </div>
-          <h1 className="font-display text-2xl font-black text-white">
+          <h1 className="font-heading text-2xl font-extrabold text-[#0F172A]">
             Signed in as {user.name}
           </h1>
-          <p className="mt-1 text-sm font-bold text-slate-300">
+          <p className="mt-1 text-sm font-medium text-[#64748B]">
             {user.email} · {user.role === 'parent' ? 'Parent Account' : 'Student Account'}
           </p>
 
@@ -45,14 +45,14 @@ export function LoginPage() {
             <button
               type="button"
               onClick={() => navigate(nextPath)}
-              className="min-h-[48px] w-full rounded-full bg-amber-400 px-5 font-display text-sm font-black text-[#12072f]"
+              className="min-h-[48px] w-full rounded-xl bg-[#2563EB] px-5 font-heading text-sm font-bold text-white hover:bg-[#1D4ED8]"
             >
               Continue →
             </button>
             <button
               type="button"
               onClick={signOut}
-              className="min-h-[48px] w-full rounded-full border border-white/20 bg-white/10 px-5 font-display text-sm font-black text-white"
+              className="min-h-[48px] w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-5 font-heading text-sm font-bold text-[#0F172A] hover:bg-[#F8FAFC]"
             >
               Switch / Sign Out
             </button>
@@ -63,22 +63,20 @@ export function LoginPage() {
   }
 
   return (
-    <div className="relative z-10 mx-auto flex w-full max-w-lg flex-1 flex-col justify-center px-4 py-10">
-      <div className="glass-card border-purple-400/40 p-6 sm:p-8">
-        <div className="mb-4 text-center">
-          <span className="inline-block rounded-full bg-purple-500/25 px-3 py-1 text-xs font-black text-purple-200">
-            Intellia360 Account
-          </span>
-          <h1 className="mt-2 font-display text-3xl font-black text-white">
-            Sign In or Create Account
+    <div className="mx-auto flex w-full max-w-lg flex-1 flex-col justify-center px-4 py-10">
+      <div className="i360-card rounded-3xl p-6 sm:p-8">
+        <div className="mb-5 text-center">
+          <span className="i360-eyebrow">Intellia360 Account</span>
+          <h1 className="mt-1 font-heading text-3xl font-extrabold text-[#0F172A]">
+            Sign In or <span className="text-[#6366F1]">Create Account</span>
           </h1>
-          <p className="mt-1 text-xs font-bold text-slate-300 sm:text-sm">
+          <p className="mt-1.5 text-xs font-medium text-[#64748B] sm:text-sm">
             Access your parent dashboard, linked child profiles, and saved memberships.
           </p>
         </div>
 
         {totals.totalItemCount > 0 && (
-          <div className="mb-4 rounded-2xl border border-emerald-400/40 bg-emerald-950/45 px-4 py-2.5 text-xs font-extrabold text-emerald-200">
+          <div className="mb-4 rounded-2xl border border-[#BBF7D0] bg-[#DCFCE7]/60 px-4 py-2.5 text-xs font-bold text-[#166534]">
             🛒 Your {totals.totalItemCount} guest cart item
             {totals.totalItemCount > 1 ? 's' : ''} will automatically merge into your account after sign-in.
           </div>
@@ -94,10 +92,10 @@ export function LoginPage() {
                 key={opt.id}
                 type="button"
                 onClick={() => setRole(opt.id)}
-                className={`min-h-[48px] rounded-2xl border-2 text-xs font-black transition sm:text-sm ${
+                className={`min-h-[48px] rounded-full border text-xs font-bold transition sm:text-sm ${
                   role === opt.id
-                    ? 'border-amber-400 bg-amber-400/15 text-amber-200'
-                    : 'border-white/15 bg-black/25 text-slate-300'
+                    ? 'i360-pill-active border-transparent shadow-sm'
+                    : 'border-[#E2E8F0] bg-[#FFFFFF] text-[#334155] hover:bg-[#F8FAFC]'
                 }`}
               >
                 {opt.label}
@@ -106,7 +104,7 @@ export function LoginPage() {
           </div>
 
           <div>
-            <label htmlFor="login-name" className="mb-1 block text-xs font-black text-slate-200">
+            <label htmlFor="login-name" className="mb-1 block text-xs font-bold text-[#334155]">
               Full Name (optional for returning users)
             </label>
             <input
@@ -115,12 +113,12 @@ export function LoginPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Priya Sharma"
-              className="min-h-[48px] w-full rounded-2xl border border-white/20 bg-[#0d0524] px-4 text-sm font-bold text-white placeholder-slate-400 outline-none focus:border-amber-400"
+              className="min-h-[48px] w-full rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#0F172A] placeholder-[#94A3B8] shadow-sm outline-none focus:border-[#2563EB]"
             />
           </div>
 
           <div>
-            <label htmlFor="login-email" className="mb-1 block text-xs font-black text-slate-200">
+            <label htmlFor="login-email" className="mb-1 block text-xs font-bold text-[#334155]">
               Email Address
             </label>
             <input
@@ -130,14 +128,14 @@ export function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="parent@example.com"
-              className="min-h-[48px] w-full rounded-2xl border border-white/20 bg-[#0d0524] px-4 text-sm font-bold text-white placeholder-slate-400 outline-none focus:border-amber-400"
+              className="min-h-[48px] w-full rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#0F172A] placeholder-[#94A3B8] shadow-sm outline-none focus:border-[#2563EB]"
             />
           </div>
 
           <div>
             <label
               htmlFor="login-password"
-              className="mb-1 block text-xs font-black text-slate-200"
+              className="mb-1 block text-xs font-bold text-[#334155]"
             >
               Password (6+ characters)
             </label>
@@ -149,14 +147,14 @@ export function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter password"
-              className="min-h-[48px] w-full rounded-2xl border border-white/20 bg-[#0d0524] px-4 text-sm font-bold text-white placeholder-slate-400 outline-none focus:border-amber-400"
+              className="min-h-[48px] w-full rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#0F172A] placeholder-[#94A3B8] shadow-sm outline-none focus:border-[#2563EB]"
             />
           </div>
 
           {error && (
             <div
               role="alert"
-              className="rounded-2xl border border-rose-400/50 bg-rose-950/60 px-4 py-2.5 text-xs font-extrabold text-rose-200"
+              className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-2.5 text-xs font-bold text-[#B91C1C]"
             >
               {error}
             </div>
@@ -164,7 +162,7 @@ export function LoginPage() {
 
           <button
             type="submit"
-            className="min-h-[50px] w-full rounded-full bg-amber-400 px-6 font-display text-base font-black text-[#12072f] shadow-lg transition hover:brightness-105"
+            className="min-h-[50px] w-full rounded-xl bg-[#2563EB] px-6 font-heading text-base font-bold text-white shadow-sm transition hover:bg-[#1D4ED8]"
           >
             Sign In & Sync Cart →
           </button>

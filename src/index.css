@@ -3,7 +3,19 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+  --i360-bg-light: #F8FAFC;
+  --i360-surface: #FFFFFF;
+  --i360-navy: #0F172A;
+  --i360-muted: #64748B;
+  --i360-blue: #2563EB;
+  --i360-blue-hover: #1D4ED8;
+  --i360-indigo: #6366F1;
+  --i360-violet: #7C3AED;
+  --i360-border: #E2E8F0;
+  --i360-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+
+  /* Preserved Circumference Quest (/lesson) cosmic tokens */
   --bg-cosmic: radial-gradient(ellipse at 30% 20%, #2d1b6b 0%, #1a0f4e 30%, #0d0a2e 65%, #080520 100%);
   --bg-cosmic-overlay: linear-gradient(180deg, #581ceb0f 0%, transparent 50%, #08052066 100%);
   --color-primary: #8b5cf6;
@@ -12,7 +24,7 @@
   --color-text-light: #ffffff;
   --color-text-muted: #cbd5e1;
   --color-text-subtle: #94a3b8;
-  
+
   --glass-bg: #2e1e5a85;
   --glass-bg-strong: #1e143cb8;
   --glass-border: #ffffff24;
@@ -40,7 +52,7 @@
   --fs-button-text: clamp(16px, 2.4vh, 26px);
   --fs-caption: clamp(14px, 1.8vh, 18px);
 
-  font-family: Nunito, Inter, system-ui, -apple-system, sans-serif;
+  font-family: "Plus Jakarta Sans", Inter, Nunito, system-ui, -apple-system, sans-serif;
 }
 
 * {
@@ -49,27 +61,59 @@
 
 html,
 body {
-  background: var(--bg-cosmic);
-  background-color: #080520;
+  background-color: var(--i360-bg-light);
   min-height: 100dvh;
-  color: var(--color-text-light);
+  color: var(--i360-navy);
   margin: 0;
   overflow-x: hidden;
+  font-family: "Plus Jakarta Sans", Inter, Nunito, system-ui, -apple-system, sans-serif;
 }
 
 .app-container {
-  background: var(--bg-cosmic);
+  background-color: var(--i360-bg-light);
+  color: var(--i360-navy);
   flex-direction: column;
   min-height: 100dvh;
   width: 100%;
-  font-family: Nunito, sans-serif;
+  font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
   display: flex;
   position: relative;
   overflow-x: hidden;
 }
 
+/* Storefront design system helpers */
+.i360-card {
+  background: var(--i360-surface);
+  border: 1px solid var(--i360-border);
+  box-shadow: var(--i360-shadow);
+}
+
+.i360-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2563EB;
+}
+
+.i360-hero-dark {
+  background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 100%);
+}
+
+.i360-cta-gradient {
+  background: linear-gradient(90deg, #2563EB 0%, #7C3AED 100%);
+}
+
+.i360-pill-active {
+  background: linear-gradient(90deg, #3B82F6 0%, #4F46E5 100%);
+  color: #FFFFFF;
+}
+
+/* Interactive Circumference Quest (/lesson) shell preserved intact */
 .lesson-shell {
+  color-scheme: dark;
   background: var(--bg-cosmic);
+  color: var(--color-text-light);
   flex-direction: column;
   height: 100dvh;
   max-height: 100dvh;
@@ -80,7 +124,6 @@ body {
   overflow: hidden;
 }
 
-.app-container::before,
 .lesson-shell::before {
   content: "";
   background: var(--bg-cosmic-overlay);

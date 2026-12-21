@@ -3,6 +3,12 @@ import { useCart } from '../context/CartContext.jsx';
 import { useRouter } from '../context/RouterContext.jsx';
 import { MAX_CHILD_SEATS, formatMoney } from '../utils/pricing.js';
 
+const PASTEL_TILES = [
+  'bg-gradient-to-br from-[#E0F2FE] to-[#EDE9FE]',
+  'bg-gradient-to-br from-[#DCFCE7] to-[#E0F2FE]',
+  'bg-gradient-to-br from-[#FCE7F3] to-[#EDE9FE]',
+];
+
 export function CartDrawer() {
   const {
     cartState,
@@ -67,7 +73,7 @@ export function CartDrawer() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex justify-end bg-slate-900/40 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="cart-drawer-title"
@@ -77,15 +83,16 @@ export function CartDrawer() {
     >
       <aside
         ref={drawerRef}
-        className="flex h-[100dvh] w-full flex-col border-l border-purple-400/35 bg-[#12072f] text-white shadow-2xl sm:max-w-md"
+        className="flex h-[100dvh] w-full flex-col border-l border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A] shadow-2xl sm:max-w-md"
       >
         {/* Drawer Header */}
-        <div className="flex items-center justify-between border-b border-white/15 px-4 py-3.5 sm:px-5">
+        <div className="flex items-center justify-between border-b border-[#F1F5F9] bg-[#FFFFFF] px-4 py-4 sm:px-5">
           <div>
-            <h2 id="cart-drawer-title" className="font-display text-xl font-black text-white">
-              Your Learning Cart ({totals.totalItemCount})
+            <p className="i360-eyebrow">Your Learning Bag</p>
+            <h2 id="cart-drawer-title" className="font-heading text-xl font-extrabold text-[#0F172A]">
+              Cart <span className="text-[#6366F1]">({totals.totalItemCount})</span>
             </h2>
-            <p className="text-xs font-bold text-purple-200/80">
+            <p className="text-xs font-semibold text-[#64748B]">
               {totals.country.flag} {totals.country.name} · {totals.country.currency}
             </p>
           </div>
@@ -94,37 +101,37 @@ export function CartDrawer() {
             type="button"
             aria-label="Close cart drawer"
             onClick={closeDrawer}
-            className="tap-target flex items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-lg font-black text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="tap-target flex items-center justify-center rounded-full border border-[#E2E8F0] bg-[#F8FAFC] text-base font-bold text-[#0F172A] transition hover:bg-[#E2E8F0]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
           >
             ✕
           </button>
         </div>
 
-        {/* Drawer Body */}
-        <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-5">
+        {/* Drawer Body (#F8FAFC item list area) */}
+        <div className="flex-1 overflow-y-auto bg-[#F8FAFC] px-4 py-4 sm:px-5">
           {totals.pricedItems.length === 0 ? (
-            <div className="flex h-full flex-col items-center justify-center text-center py-8">
-              <div className="mb-3 flex h-20 w-20 items-center justify-center rounded-full border-2 border-purple-400/40 bg-purple-950/60 text-4xl">
+            <div className="flex h-full flex-col items-center justify-center py-8 text-center">
+              <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full border border-[#E2E8F0] bg-[#E0F2FE] text-4xl shadow-sm">
                 🛒
               </div>
-              <h3 className="font-display text-xl font-black text-white mb-1">
+              <h3 className="font-heading text-xl font-extrabold text-[#0F172A]">
                 Your cart is empty
               </h3>
-              <p className="mb-6 max-w-xs text-sm font-semibold text-slate-300">
-                Explore LKG–Grade 12 math programs, Plus & Ultra memberships, or the IntelliaPlay arena!
+              <p className="mt-1.5 mb-6 max-w-xs text-sm font-medium text-[#64748B]">
+                Explore LKG–Grade 12 math programs, Plus & Ultra memberships, or the IntelliaPlay arena.
               </p>
               <div className="flex w-full max-w-xs flex-col gap-2.5">
                 <button
                   type="button"
                   onClick={() => goTo('/courses')}
-                  className="min-h-[48px] w-full rounded-full bg-amber-400 px-5 font-display text-sm font-black text-[#12072f] shadow-lg transition hover:brightness-105"
+                  className="min-h-[48px] w-full rounded-xl bg-[#2563EB] px-5 font-heading text-sm font-bold text-white shadow-sm transition hover:bg-[#1D4ED8]"
                 >
-                  Browse LKG–12 Courses
+                  Browse LKG–12 Courses →
                 </button>
                 <button
                   type="button"
                   onClick={() => goTo('/pricing')}
-                  className="min-h-[48px] w-full rounded-full border border-white/25 bg-white/10 px-5 font-display text-sm font-black text-white transition hover:bg-white/15"
+                  className="min-h-[48px] w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-5 font-heading text-sm font-bold text-[#0F172A] transition hover:bg-[#F1F5F9]"
                 >
                   Compare Plus & Ultra Plans
                 </button>
@@ -133,38 +140,44 @@ export function CartDrawer() {
           ) : (
             <div className="flex flex-col gap-3.5">
               {totals.hasTrialEligibleItems && (
-                <div className="rounded-2xl border border-emerald-400/40 bg-emerald-950/50 px-3.5 py-2.5 text-xs font-extrabold text-emerald-200">
-                  ✨ 3-Day Free Trial eligible on Auto-Renew items — ₹0 / $0 due today for trial plans!
+                <div className="rounded-2xl border border-[#BBF7D0] bg-[#DCFCE7]/60 px-3.5 py-2.5 text-xs font-bold text-[#166534]">
+                  ✨ 3-Day Free Trial eligible on Auto-Renew items — {formatMoney(0, countryCode)} due today for trial plans.
                 </div>
               )}
 
-              {totals.pricedItems.map((item) => (
+              {totals.pricedItems.map((item, idx) => (
                 <div
                   key={item.catalogId}
-                  className="rounded-2xl border border-purple-400/30 bg-[#1a0d3f]/95 p-3.5 shadow-md"
+                  className="rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-4 shadow-[0_10px_30px_-10px_rgba(15,23,42,0.08)]"
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-start gap-2.5">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-900/70 text-xl">
-                        {item.icon}
-                      </span>
+                  <div className="flex items-start justify-between gap-2.5">
+                    <div className="flex items-start gap-3">
+                      <div
+                        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${
+                          PASTEL_TILES[idx % PASTEL_TILES.length]
+                        }`}
+                      >
+                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-lg shadow-sm">
+                          {item.icon}
+                        </span>
+                      </div>
                       <div>
-                        <h3 className="font-display text-base font-black text-white leading-tight">
+                        <h3 className="font-heading text-sm font-extrabold text-[#0F172A] leading-snug sm:text-base">
                           {item.title}
                         </h3>
                         <div className="mt-1 flex flex-wrap gap-1.5">
                           {item.trialEligible ? (
-                            <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[11px] font-extrabold text-emerald-300">
+                            <span className="rounded-full bg-[#DCFCE7] px-2.5 py-0.5 text-[11px] font-bold text-[#16A34A]">
                               3-Day Free Trial
                             </span>
                           ) : (
-                            <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[11px] font-extrabold text-amber-200">
+                            <span className="rounded-full bg-[#FEF3C7] px-2.5 py-0.5 text-[11px] font-bold text-[#B45309]">
                               Pay Once
                             </span>
                           )}
                           {item.familySavings > 0 && (
-                            <span className="rounded-full bg-purple-500/30 px-2 py-0.5 text-[11px] font-extrabold text-purple-200">
-                              Family -{formatMoney(item.familySavings, countryCode)}
+                            <span className="rounded-full bg-[#EDE9FE] px-2.5 py-0.5 text-[11px] font-bold text-[#6366F1]">
+                              Family −{formatMoney(item.familySavings, countryCode)}
                             </span>
                           )}
                         </div>
@@ -175,25 +188,25 @@ export function CartDrawer() {
                       type="button"
                       aria-label={`Remove ${item.title}`}
                       onClick={() => removeItem(item.catalogId)}
-                      className="min-h-[48px] min-w-[48px] -mr-2 -mt-2 flex items-center justify-center rounded-xl text-sm font-bold text-slate-400 hover:bg-white/10 hover:text-rose-300"
+                      className="min-h-[48px] min-w-[48px] -mr-2 -mt-2 flex items-center justify-center rounded-xl text-sm font-bold text-[#64748B] transition hover:bg-[#FEE2E2] hover:text-[#DC2626]"
                     >
                       🗑
                     </button>
                   </div>
 
                   {/* Quick controls */}
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#F1F5F9] pt-3">
                     {item.kind !== 'addon' && (
-                      <div className="flex items-center gap-1 rounded-xl bg-black/25 p-1">
+                      <div className="flex items-center gap-1 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] p-1">
                         {['plus', 'ultra'].map((t) => (
                           <button
                             key={t}
                             type="button"
                             onClick={() => updateItem(item.catalogId, { tier: t })}
-                            className={`min-h-[36px] rounded-lg px-2.5 text-xs font-extrabold capitalize transition ${
+                            className={`min-h-[34px] rounded-full px-3 text-xs font-bold capitalize transition ${
                               item.tier === t
-                                ? 'bg-amber-400 text-[#12072f]'
-                                : 'text-slate-300 hover:text-white'
+                                ? 'i360-pill-active shadow-sm'
+                                : 'text-[#334155] hover:text-[#0F172A]'
                             }`}
                           >
                             {t}
@@ -202,16 +215,16 @@ export function CartDrawer() {
                       </div>
                     )}
 
-                    <div className="flex items-center gap-1 rounded-xl bg-black/25 p-1">
+                    <div className="flex items-center gap-1 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] p-1">
                       {['monthly', 'annual'].map((c) => (
                         <button
                           key={c}
                           type="button"
                           onClick={() => updateItem(item.catalogId, { billingCycle: c })}
-                          className={`min-h-[36px] rounded-lg px-2.5 text-xs font-extrabold capitalize transition ${
+                          className={`min-h-[34px] rounded-full px-3 text-xs font-bold capitalize transition ${
                             item.billingCycle === c
-                              ? 'bg-purple-500 text-white'
-                              : 'text-slate-300 hover:text-white'
+                              ? 'bg-[#0F172A] text-white'
+                              : 'text-[#334155] hover:text-[#0F172A]'
                           }`}
                         >
                           {c}
@@ -220,7 +233,7 @@ export function CartDrawer() {
                     </div>
 
                     {/* Child Seats +/- */}
-                    <div className="flex items-center gap-1.5 rounded-xl border border-white/15 bg-black/25 px-2 py-1">
+                    <div className="flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#FFFFFF] px-2 py-1">
                       <button
                         type="button"
                         aria-label="Decrease child seats"
@@ -228,11 +241,11 @@ export function CartDrawer() {
                         onClick={() =>
                           updateItem(item.catalogId, { childSeats: item.childSeats - 1 })
                         }
-                        className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-sm font-black text-white disabled:opacity-35"
+                        className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F1F5F9] text-sm font-bold text-[#0F172A] disabled:opacity-35"
                       >
                         −
                       </button>
-                      <span className="min-w-[54px] text-center text-xs font-extrabold text-white">
+                      <span className="min-w-[54px] text-center text-xs font-bold text-[#0F172A]">
                         {item.childSeats} {item.childSeats === 1 ? 'Child' : 'Kids'}
                       </span>
                       <button
@@ -242,7 +255,7 @@ export function CartDrawer() {
                         onClick={() =>
                           updateItem(item.catalogId, { childSeats: item.childSeats + 1 })
                         }
-                        className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-sm font-black text-white disabled:opacity-35"
+                        className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F1F5F9] text-sm font-bold text-[#0F172A] disabled:opacity-35"
                       >
                         +
                       </button>
@@ -251,7 +264,7 @@ export function CartDrawer() {
 
                   {/* Bundle IntelliaPlay toggle */}
                   {item.kind !== 'addon' && (
-                    <label className="mt-2.5 flex min-h-[44px] cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-black/20 px-3 py-1.5 text-xs font-bold text-slate-200">
+                    <label className="mt-2.5 flex min-h-[44px] cursor-pointer items-center justify-between rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#334155]">
                       <span>🎮 Bundle IntelliaPlay (Save 25%)</span>
                       <input
                         type="checkbox"
@@ -261,16 +274,16 @@ export function CartDrawer() {
                             includeIntelliaPlay: e.target.checked,
                           })
                         }
-                        className="h-5 w-5 accent-amber-400"
+                        className="h-5 w-5 accent-[#2563EB]"
                       />
                     </label>
                   )}
 
-                  <div className="mt-2.5 flex items-center justify-between text-sm font-black">
-                    <span className="text-xs font-bold text-slate-300">
+                  <div className="mt-2.5 flex items-center justify-between border-t border-[#F1F5F9] pt-2.5 text-sm font-bold">
+                    <span className="text-xs font-semibold text-[#64748B]">
                       {item.billingCycle === 'annual' ? 'Billed yearly' : 'Billed monthly'}
                     </span>
-                    <span className="font-display text-base text-amber-300">
+                    <span className="font-heading text-base font-extrabold text-[#0F172A]">
                       {formatMoney(item.netBeforePromo, countryCode)}
                     </span>
                   </div>
@@ -280,27 +293,27 @@ export function CartDrawer() {
           )}
         </div>
 
-        {/* Drawer Footer */}
+        {/* Sticky Drawer Footer */}
         {totals.pricedItems.length > 0 && (
-          <div className="border-t border-white/15 bg-[#0f0628] px-4 py-4 sm:px-5">
-            <div className="mb-3 space-y-1 text-xs font-bold">
+          <div className="border-t border-[#E2E8F0] bg-[#FFFFFF] px-4 py-4 shadow-[0_-8px_24px_-12px_rgba(15,23,42,0.1)] sm:px-5">
+            <div className="mb-3 space-y-1.5 text-xs font-semibold">
               {totals.totalSavings > 0 && (
-                <div className="flex justify-between text-emerald-300">
+                <div className="flex justify-between font-bold text-[#16A34A]">
                   <span>Family & Promo Savings</span>
                   <span>−{formatMoney(totals.totalSavings, countryCode)}</span>
                 </div>
               )}
-              <div className="flex justify-between text-slate-300">
+              <div className="flex justify-between text-[#64748B]">
                 <span>{totals.taxLabel}</span>
                 <span>{formatMoney(totals.taxAmount, countryCode)}</span>
               </div>
-              <div className="flex justify-between pt-1 text-base font-black text-white">
+              <div className="flex justify-between border-t border-[#F1F5F9] pt-2 text-base font-extrabold text-[#0F172A]">
                 <span>Plan Total</span>
-                <span className="font-display text-amber-300">
+                <span className="font-heading text-[#0F172A]">
                   {formatMoney(totals.totalAmount, countryCode)}
                 </span>
               </div>
-              <div className="flex justify-between text-xs font-extrabold text-emerald-300">
+              <div className="flex justify-between text-xs font-bold text-[#16A34A]">
                 <span>Due Today</span>
                 <span>{formatMoney(totals.dueToday, countryCode)}</span>
               </div>
@@ -310,14 +323,14 @@ export function CartDrawer() {
               <button
                 type="button"
                 onClick={() => goTo('/cart')}
-                className="min-h-[48px] rounded-full border-2 border-white/25 bg-white/10 px-4 font-display text-sm font-black text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="min-h-[48px] rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-4 font-heading text-sm font-bold text-[#0F172A] transition hover:bg-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
               >
                 Full Cart
               </button>
               <button
                 type="button"
                 onClick={() => goTo('/checkout')}
-                className="min-h-[48px] rounded-full bg-amber-400 px-4 font-display text-sm font-black text-[#12072f] shadow-lg transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="min-h-[48px] rounded-xl bg-[#2563EB] px-4 font-heading text-sm font-bold text-white shadow-sm transition hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
               >
                 Checkout →
               </button>
